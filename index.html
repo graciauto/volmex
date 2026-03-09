@@ -1,0 +1,364 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, ChevronRight, Building2, Store, Briefcase, HeartHandshake, Leaf, ArrowRight, ArrowDown, MapPin, CheckCircle2 } from 'lucide-react';
+
+// --- ソフトニューモフィズム コンポーネント群 ---
+const NeuBox = ({ children, className = "" }) => (
+  <div className={`bg-[#f0f3f6] rounded-3xl shadow-[8px_8px_16px_rgba(170,185,200,0.4),-8px_-8px_16px_rgba(255,255,255,0.9)] border border-white/50 ${className}`}>
+    {children}
+  </div>
+);
+
+const NeuInset = ({ children, className = "" }) => (
+  <div className={`bg-[#f0f3f6] rounded-2xl shadow-[inset_4px_4px_8px_rgba(170,185,200,0.3),inset_-4px_-4px_8px_rgba(255,255,255,0.8)] ${className}`}>
+    {children}
+  </div>
+);
+
+const NeuButton = ({ children, className = "", onClick }) => (
+  <button 
+    onClick={onClick}
+    className={`flex items-center justify-center gap-2 bg-[#f0f3f6] rounded-full px-8 py-4 shadow-[6px_6px_12px_rgba(170,185,200,0.4),-6px_-6px_12px_rgba(255,255,255,0.9)] hover:shadow-[inset_2px_2px_5px_rgba(170,185,200,0.3),inset_-2px_-2px_5px_rgba(255,255,255,0.9)] active:shadow-[inset_4px_4px_8px_rgba(170,185,200,0.4),inset_-4px_-4px_8px_rgba(255,255,255,0.9)] transition-all duration-300 font-medium text-[#2c3e50] border border-white/30 ${className}`}>
+    {children}
+  </button>
+);
+
+const CTAButton = ({ title }) => (
+  <button className="w-full flex items-center justify-between p-5 bg-[#f0f3f6] rounded-2xl shadow-[5px_5px_10px_rgba(170,185,200,0.4),-5px_-5px_10px_rgba(255,255,255,0.9)] hover:shadow-[inset_2px_2px_6px_rgba(170,185,200,0.3),inset_-2px_-2px_6px_rgba(255,255,255,0.9)] transition-all duration-300 text-left text-[#344454] font-medium group border border-white/40">
+    <span className="text-[15px] sm:text-base">{title}</span>
+    <div className="w-8 h-8 rounded-full bg-[#e8ecef] shadow-[inset_2px_2px_4px_rgba(170,185,200,0.3),inset_-2px_-2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center group-hover:bg-[#2c3e50] transition-colors duration-300">
+      <ChevronRight className="w-4 h-4 text-[#788b9c] group-hover:text-white transition-colors" />
+    </div>
+  </button>
+);
+
+// --- メインアプリケーション ---
+export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#f0f3f6] text-[#4a5568] font-sans tracking-wide selection:bg-[#cbd5e1] selection:text-[#1e293b]">
+      
+      {/* Header */}
+      <header className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'py-3 bg-[#f0f3f6]/80 backdrop-blur-md shadow-[0_4px_20px_rgba(170,185,200,0.2)]' : 'py-6 bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div className="flex flex-col">
+            <span className="text-2xl font-bold tracking-wider text-[#1e2e3e]">VOLMEX</span>
+            <span className="text-[10px] text-[#788b9c] tracking-widest uppercase">Co., Ltd.</span>
+          </div>
+          
+          <nav className="hidden md:flex gap-8 text-[13px] font-medium tracking-widest text-[#5a6a7a]">
+            {['ABOUT', 'BUSINESS', 'STRENGTHS', 'SYNERGY', 'COMPANY'].map(item => (
+              <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-[#2c3e50] transition-colors relative group">
+                {item}
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-[#2c3e50] transition-all group-hover:w-full opacity-50"></span>
+              </a>
+            ))}
+          </nav>
+          
+          <div className="hidden md:block">
+            <button className="text-[12px] font-bold tracking-widest px-6 py-3 bg-[#2c3e50] text-white rounded-full shadow-[4px_4px_10px_rgba(170,185,200,0.5)] hover:bg-[#1a2530] transition-colors">
+              CONTACT
+            </button>
+          </div>
+
+          <button 
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-[#f0f3f6] shadow-[3px_3px_8px_rgba(170,185,200,0.4),-3px_-3px_8px_rgba(255,255,255,0.9)]"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={20} className="text-[#2c3e50]" /> : <Menu size={20} className="text-[#2c3e50]" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden px-6">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 relative z-10">
+          <div className="w-full lg:w-1/2">
+            <span className="inline-block py-1.5 px-4 mb-6 text-xs font-bold tracking-widest text-[#5c7285] bg-[#e4e9ef] rounded-full shadow-[inset_2px_2px_4px_rgba(170,185,200,0.3),inset_-2px_-2px_4px_rgba(255,255,255,0.7)]">
+              COMPREHENSIVE BEAUTY COMPANY
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold leading-[1.3] text-[#1c2834] mb-8">
+              美容業界の現場から、<br />
+              <span className="text-[#3b5266]">商品と仕組みをつくる。</span>
+            </h1>
+            <p className="text-[15px] md:text-base leading-relaxed text-[#5a6a7a] mb-10 max-w-lg">
+              株式会社ボルメックスは、ヘアケア商品の開発・製造、サロン運営、フランチャイズ支援を通じて、美容業界に新しい価値を提供する総合美容企業です。
+            </p>
+            <NeuButton>
+              事業内容を見る <ArrowRight className="w-4 h-4" />
+            </NeuButton>
+          </div>
+          
+          <div className="w-full lg:w-1/2 relative">
+            <NeuBox className="p-3">
+              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#e2e8f0] to-[#f1f5f9] overflow-hidden relative flex items-center justify-center shadow-[inset_4px_4px_10px_rgba(170,185,200,0.2)]">
+                {/* Image Placeholder */}
+                <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0iIzAwMCIvPjwvc3ZnPg==')]"></div>
+                <div className="text-center z-10">
+                  <Building2 className="w-16 h-16 text-[#94a3b8] mx-auto mb-4 opacity-50" />
+                  <p className="text-[#64748b] text-sm tracking-widest">[ 店舗風景・商材の美しい写真 ]</p>
+                </div>
+              </div>
+            </NeuBox>
+            {/* Decorative floating elements */}
+            <div className="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-[#f0f3f6] shadow-[8px_8px_16px_rgba(170,185,200,0.4),-8px_-8px_16px_rgba(255,255,255,0.9)] z-0 hidden md:block"></div>
+            <div className="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-[#f0f3f6] shadow-[6px_6px_12px_rgba(170,185,200,0.4),-6px_-6px_12px_rgba(255,255,255,0.9)] z-0 hidden md:block"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 px-6 relative">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-[11px] font-bold tracking-[0.3em] text-[#788b9c] mb-3">ABOUT VOLMEX</h2>
+          <h3 className="text-2xl md:text-3xl font-bold text-[#1c2834] mb-10">現場を知るからこそ、<br className="md:hidden"/>商品も仕組みもつくれる。</h3>
+          <NeuBox className="p-8 md:p-12 text-left md:text-center">
+            <p className="text-[15px] leading-relaxed text-[#4a5568] mb-6">
+              株式会社ボルメックスは、美容商材の開発・製造・卸事業と、サロン運営・フランチャイズ支援を一体で行う総合美容企業です。
+            </p>
+            <p className="text-[15px] leading-relaxed text-[#4a5568]">
+              現場で本当に必要とされる商品を生み出し、その価値を実際の店舗運営の中で磨き上げ、再び市場へ還元する。<br className="hidden md:block"/>
+              机上の空論ではなく、常に現場起点で美容業界の課題解決に取り組んでいます。
+            </p>
+          </NeuBox>
+        </div>
+      </section>
+
+      {/* Business Section */}
+      <section id="business" className="py-24 px-6 bg-[#e8ecef]/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16 text-center">
+            <h2 className="text-[11px] font-bold tracking-[0.3em] text-[#788b9c] mb-3">BUSINESS</h2>
+            <h3 className="text-2xl md:text-3xl font-bold text-[#1c2834]">事業内容</h3>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              { icon: Leaf, title: '美容商材の開発・製造・卸', desc: '現場で求められる品質を追求し、ヘアケア商品をはじめとした高品質な美容商材の企画・開発・製造・卸を行っています。' },
+              { icon: Store, title: '店舗・サロン運営', desc: '白髪染め専門店「カラーのちから」をはじめ、美容・リラクゼーション・飲食など多角的な店舗運営で現場のノウハウを蓄積しています。' },
+              { icon: Building2, title: 'FC・開業支援', desc: '「カラーのちから」のブランド展開を通じ、加盟店の開業から運営まで、実践的なノウハウによる手厚いサポートを提供します。' },
+              { icon: HeartHandshake, title: '就労支援事業', desc: '多様な人材が自分らしく働ける社会を目指し、美容業界の枠を超えた就労支援事業にも積極的に取り組んでいます。' }
+            ].map((item, idx) => (
+              <NeuBox key={idx} className="p-8 group hover:-translate-y-1 transition-transform duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-[#e4e9ef] shadow-[inset_3px_3px_6px_rgba(170,185,200,0.4),inset_-3px_-3px_6px_rgba(255,255,255,0.8)] flex items-center justify-center mb-6 text-[#4a627a]">
+                  <item.icon size={24} />
+                </div>
+                <h4 className="text-lg font-bold text-[#1c2834] mb-3">{item.title}</h4>
+                <p className="text-sm leading-relaxed text-[#5a6a7a]">{item.desc}</p>
+              </NeuBox>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Strengths Section */}
+      <section id="strengths" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-16 text-center">
+            <h2 className="text-[11px] font-bold tracking-[0.3em] text-[#788b9c] mb-3">STRENGTHS</h2>
+            <h3 className="text-2xl md:text-3xl font-bold text-[#1c2834]">ボルメックスの強み</h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              '現場起点の商品開発',
+              '開発から運営までの一貫体制',
+              '継続しやすいビジネスモデル',
+              '人が活躍できる環境づくり'
+            ].map((title, idx) => (
+              <NeuBox key={idx} className="p-6 text-center flex flex-col items-center">
+                <div className="w-10 h-10 rounded-full bg-[#f0f3f6] shadow-[4px_4px_8px_rgba(170,185,200,0.5),-4px_-4px_8px_rgba(255,255,255,0.9)] flex items-center justify-center mb-4">
+                  <CheckCircle2 size={18} className="text-[#6b8299]" />
+                </div>
+                <h4 className="text-[15px] font-bold text-[#2c3e50]">{title}</h4>
+              </NeuBox>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Synergy Section */}
+      <section id="synergy" className="py-24 px-6 bg-[#e8ecef]/50">
+        <div className="max-w-5xl mx-auto">
+          <div className="mb-16 text-center">
+            <h2 className="text-[11px] font-bold tracking-[0.3em] text-[#788b9c] mb-3">SYNERGY</h2>
+            <h3 className="text-2xl md:text-3xl font-bold text-[#1c2834]">事業のつながり</h3>
+            <p className="mt-4 text-[14px] text-[#5a6a7a]">各事業が独立するのではなく、一つのエコシステムとして連携しています。</p>
+          </div>
+
+          <div className="flex flex-col items-center relative pt-8">
+            
+            {/* 1. 株式会社ボルメックス */}
+            <NeuBox className="w-full max-w-lg p-5 md:p-6 text-center z-10 relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-1 bg-[#2c3e50]"></div>
+              <span className="text-xs text-[#788b9c] font-bold block mb-1">本部機能・製造卸</span>
+              <h4 className="text-xl md:text-2xl font-bold text-[#1c2834] mb-4">株式会社ボルメックス</h4>
+              <NeuInset className="p-3 text-sm text-[#5a6a7a] flex justify-around">
+                <span>美容商材開発</span>
+                <span className="w-[1px] bg-[#d0dbe5]"></span>
+                <span>FC本部機能</span>
+              </NeuInset>
+            </NeuBox>
+
+            {/* ボルメックスからの縦線 */}
+            <div className="h-10 w-[2px] bg-[#b0c0d0]"></div>
+
+            {/* 2. 分岐コンテナ */}
+            <div className="w-full max-w-2xl flex relative">
+              {/* 横線 (左ボックスの中央から右ボックスの中央まで) */}
+              <div className="absolute top-0 left-[25%] right-[25%] h-[2px] bg-[#b0c0d0]"></div>
+              
+              {/* 左：店舗運営事業部 */}
+              <div className="w-1/2 flex flex-col items-center px-2 md:px-6">
+                <div className="h-6 w-[2px] bg-[#b0c0d0]"></div>
+                <NeuBox className="w-full p-4 md:p-6 text-center h-full flex flex-col items-center justify-center">
+                  <span className="text-xs text-[#788b9c] font-bold block mb-1">直営店舗</span>
+                  <h4 className="text-[14px] md:text-[16px] font-bold text-[#1c2834] mb-2">店舗運営事業部</h4>
+                  <p className="text-[11px] md:text-[12px] text-[#5a6a7a] leading-tight">ノウハウの蓄積・実証</p>
+                </NeuBox>
+              </div>
+
+              {/* 右：カラーのちから等 */}
+              <div className="w-1/2 flex flex-col items-center px-2 md:px-6 relative">
+                <div className="h-6 w-[2px] bg-[#b0c0d0]"></div>
+                
+                {/* グラシオート */}
+                <div className="absolute -top-12 md:-top-16 right-0 md:-right-4 flex flex-col items-center z-20">
+                  <div className="bg-[#f0f3f6] rounded-2xl p-2 md:p-3 shadow-[4px_4px_8px_rgba(170,185,200,0.4),-4px_-4px_8px_rgba(255,255,255,0.9)] border border-white/50 text-center">
+                    <span className="text-[9px] md:text-[10px] text-[#788b9c] font-bold block mb-0.5">関連会社</span>
+                    <h4 className="text-[11px] md:text-[13px] font-bold text-[#1c2834]">株式会社graciauto</h4>
+                  </div>
+                  <div className="h-4 md:h-6 w-[2px] bg-[#b0c0d0] mt-1"></div>
+                </div>
+
+                <NeuBox className="w-full p-4 md:p-6 text-center h-full flex flex-col items-center justify-center z-10 relative border-t-2 border-[#2c3e50]/20">
+                  <span className="text-xs text-[#788b9c] font-bold block mb-1">加盟店舗</span>
+                  <h4 className="text-[14px] md:text-[16px] font-bold text-[#1c2834] mb-2">カラーのちから等</h4>
+                  <p className="text-[11px] md:text-[12px] text-[#5a6a7a] leading-tight">FC展開・開業支援</p>
+                </NeuBox>
+              </div>
+            </div>
+
+            {/* 3. 就労支援事業 (中央に配置) */}
+            <div className="h-12 w-[2px] bg-[#b0c0d0] z-0 relative -mt-4 md:mt-0"></div>
+            
+            <NeuBox className="w-full max-w-sm p-4 md:p-6 text-center z-10 relative">
+              <h4 className="text-[15px] md:text-[16px] font-bold text-[#2c3e50] mb-1">就労支援事業</h4>
+              <p className="text-[11px] md:text-[12px] text-[#5a6a7a] mt-1">地域社会との連携・多様な働き方の創出</p>
+            </NeuBox>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Social & Recruit */}
+      <section className="py-24 px-6 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#e4e9ef] to-transparent opacity-30 z-0"></div>
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="flex flex-col lg:flex-row gap-12 items-center">
+            <div className="w-full lg:w-1/2">
+              <h2 className="text-[11px] font-bold tracking-[0.3em] text-[#788b9c] mb-3">RECRUIT & SOCIAL</h2>
+              <h3 className="text-2xl md:text-3xl font-bold text-[#1c2834] mb-6">美容業界で、<br/>ずっと活躍できる場所を。</h3>
+              <p className="text-[14px] leading-relaxed text-[#5a6a7a] mb-8">
+                美容師の労働環境改善や、休眠美容師の復職支援に注力しています。
+                また、就労支援事業を通じて、障害の有無に関わらず多様な人材が自分らしく働ける環境を提供し、地域社会へ貢献する誠実な企業活動を続けています。
+              </p>
+              <div className="flex gap-4">
+                <NeuButton className="px-6 py-3 text-sm">採用情報を見る</NeuButton>
+              </div>
+            </div>
+            <div className="w-full lg:w-1/2 grid grid-cols-2 gap-4">
+              <NeuBox className="p-6 aspect-square flex flex-col justify-center items-center text-center">
+                <Briefcase className="w-8 h-8 text-[#8da09e] mb-3" />
+                <span className="text-sm font-bold text-[#2c3e50]">労働環境の改善</span>
+              </NeuBox>
+              <NeuBox className="p-6 aspect-square flex flex-col justify-center items-center text-center mt-8">
+                <HeartHandshake className="w-8 h-8 text-[#8da09e] mb-3" />
+                <span className="text-sm font-bold text-[#2c3e50]">休眠美容師支援</span>
+              </NeuBox>
+              <NeuBox className="p-6 aspect-square flex flex-col justify-center items-center text-center -mt-8">
+                <Building2 className="w-8 h-8 text-[#8da09e] mb-3" />
+                <span className="text-sm font-bold text-[#2c3e50]">多様な働き方</span>
+              </NeuBox>
+              <NeuBox className="p-6 aspect-square flex flex-col justify-center items-center text-center">
+                <Leaf className="w-8 h-8 text-[#8da09e] mb-3" />
+                <span className="text-sm font-bold text-[#2c3e50]">地域社会への貢献</span>
+              </NeuBox>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company Profile */}
+      <section id="company" className="py-24 px-6 bg-[#e8ecef]/50">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-12 text-center">
+            <h2 className="text-[11px] font-bold tracking-[0.3em] text-[#788b9c] mb-3">COMPANY</h2>
+            <h3 className="text-2xl font-bold text-[#1c2834]">会社概要</h3>
+          </div>
+
+          <NeuBox className="p-2 md:p-4">
+            <div className="bg-[#f0f3f6] rounded-2xl p-6 md:p-10">
+              <dl className="space-y-6">
+                {[
+                  { label: '会社名', value: '株式会社ボルメックス（Volmex Co., Ltd.）' },
+                  { label: '代表者', value: '平岩 浩之' },
+                  { label: '設立', value: '2022年7月' },
+                  { label: '所在地', value: '〒460-0007 愛知県名古屋市中区新栄2丁目35番15号' },
+                  { label: '事業内容', value: '美容商材製造・卸、店舗運営、フランチャイズサポート、就労支援など' }
+                ].map((item, idx) => (
+                  <div key={idx} className={`flex flex-col md:flex-row md:items-start py-4 ${idx !== 0 ? 'border-t border-[#d8e0e8]' : ''}`}>
+                    <dt className="w-full md:w-48 text-[13px] font-bold tracking-wider text-[#788b9c] mb-2 md:mb-0 pt-1">
+                      {item.label}
+                    </dt>
+                    <dd className="w-full flex-1 text-[15px] text-[#2c3e50] leading-relaxed">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </NeuBox>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-32 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-[#1c2834] mb-4">お問い合わせ</h2>
+          <p className="text-[15px] text-[#5a6a7a] mb-12">
+            事業に関するご相談、FC加盟、採用についてなど、お気軽にお問い合わせください。
+          </p>
+
+          <div className="flex flex-col gap-4">
+            <CTAButton title="美容商材の卸・お取引について" />
+            <CTAButton title="カラーのちからFC加盟・開業について" />
+            <CTAButton title="採用について" />
+            <CTAButton title="就労支援について" />
+            <CTAButton title="その他のお問い合わせ" />
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#e4e9ef] py-12 px-6 border-t border-white/50">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-col items-center md:items-start">
+            <span className="text-xl font-bold tracking-wider text-[#1e2e3e]">VOLMEX</span>
+            <span className="text-[10px] text-[#788b9c] tracking-widest mt-1">株式会社ボルメックス</span>
+          </div>
+          <div className="text-[11px] text-[#788b9c] tracking-widest">
+            &copy; {new Date().getFullYear()} Volmex Co., Ltd. All Rights Reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
